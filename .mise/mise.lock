@@ -43,17 +43,26 @@ checksum = "sha256:91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0
 url = "https://dl.google.com/go/go1.27.4.darwin-arm64.tar.gz"
 
 [[tools.hadolint]]
-version = "2.16.0"
+version = "2.16.1"
 backend = "aqua:hadolint/hadolint"
-specifiers = ["2.16.0"]
+specifiers = ["2.16.1"]
 
 [tools.hadolint."platforms.linux-arm64"]
+checksum = "sha256:1456de767eff1cdd566a4a2f73d600f98d9f7af7e010212de98b40a02e02802e"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-arm64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529324"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.linux-x64"]
+checksum = "sha256:a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-x86_64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529322"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.macos-arm64"]
+checksum = "sha256:9c04539bd0eb6306b07bb42431013ddc2099f3d3e2363449df11709008d61712"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-macos-arm64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529327"
 provenance = "github-attestations"
 
 [[tools.jactionlint]]
