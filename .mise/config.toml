@@ -7,11 +7,11 @@ minimum_release_age = "12 hours"
 
 [tools]
 jactionlint = "v2.7.1"
-gh = "2.106.1"
+gh = "2.107.0"
 go = "1.27.5"
 hadolint = "2.16.1"
 jq = "1.8.2"
-lefthook = "2.3.1"
+lefthook = "2.3.2"
 node = "26.15.0"
 "github:oxc-project/oxc" = { version = "0.82.0", version_prefix = "oxfmt_v", matching_regex = "^oxfmt-", rename_exe = "oxfmt" }
 regctl = "0.12.0"
