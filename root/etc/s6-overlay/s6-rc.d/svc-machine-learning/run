@@ -1,17 +1,20 @@
 #!/usr/bin/with-contenv bash
 # shellcheck shell=bash source=/dev/null
 
-# check if machine learning is set to an external server
-[[ "${IMMICH_MACHINE_LEARNING_URL}" != "http://127.0.0.1:3003" ]] && echo "WARN: Disabling the machine learning service as 'IMMICH_MACHINE_LEARNING_URL' is set externally (${IMMICH_MACHINE_LEARNING_URL})!"
+export IMMICH_HOST="${MACHINE_LEARNING_HOST:-0.0.0.0}"
+export IMMICH_PORT="${MACHINE_LEARNING_PORT:-3003}"
 
-# stop machine learning from starting
-[[ "${DISABLE_MACHINE_LEARNING}" == "true" || "${IMMICH_MACHINE_LEARNING_URL}" != "http://127.0.0.1:3003" ]] && tail -f /dev/null
+# Immich accepts a comma-separated list or a JSON array, including mixed local and remote URLs.
+enabled=${IMMICH_CONFIG_MACHINE_LEARNING_ENABLED:-${IMMICH_MACHINE_LEARNING_ENABLED}}
+urls=${IMMICH_CONFIG_MACHINE_LEARNING_URLS:-${IMMICH_MACHINE_LEARNING_URL}}
+local_url="http://(127[.]0[.]0[.]1|localhost):${IMMICH_PORT}([/,\"[:space:]]|$)"
+if [[ "$enabled" == false || ! "$urls" =~ $local_url ]]; then
+    exec sleep infinity
+fi
 
 if [[ "${DEVICE}" != "openvino" ]]; then
     export LD_PRELOAD="/usr/lib/$(arch)-linux-gnu/libmimalloc.so.3"
 fi
-export IMMICH_HOST="${MACHINE_LEARNING_HOST:-"0.0.0.0"}"
-export IMMICH_PORT="${MACHINE_LEARNING_PORT:-"3003"}"
 export MPLCONFIGDIR="/tmp"
 export HF_HOME="${MACHINE_LEARNING_CACHE_FOLDER}/hf-cache"
 

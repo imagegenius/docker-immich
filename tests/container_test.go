@@ -22,7 +22,7 @@ const postgresImage = "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors
 // tiffFixture is a 1x1 uncompressed grayscale TIFF.
 const tiffFixture = "TU0AKgAAACgAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAAAA/wAQAQAAAwAAAAEAAQAAAQEAAwAAAAEAAQAAAQIAAwAAAAIACAAIAQMAAwAAAAEAAQAAAQYAAwAAAAEAAQAAAQoAAwAAAAEAAQAAAREABAAAAAEAAAAmARIAAwAAAAEAAQAAARUAAwAAAAEAAgAAARYAAwAAAAEAAQAAARcABAAAAAEAAAACARwAAwAAAAEAAQAAASgAAwAAAAEAAgAAAVIAAwAAAAEAAgAAAVMAAwAAAAIAAQABh2kABAAAAAEAAAAIAAAAAA=="
 
-func TestSharpDecodesTIFF(t *testing.T) {
+func TestNativeCoreDecodesTIFF(t *testing.T) {
 	ctx := context.Background()
 	image := helpers.GetTestImage("immich:local-main")
 
@@ -33,9 +33,11 @@ func TestSharpDecodesTIFF(t *testing.T) {
 		testcontainers.WithEntrypoint("node"),
 		testcontainers.WithEntrypointArgs(
 			"-e",
-			`const sharp = require("/app/immich/server/node_modules/sharp");
-sharp("/tmp/sample.tiff").jpeg().toBuffer({ resolveWithObject: true })
-  .then(({ info: { width, height } }) => {
+			`import("/app/immich/server/node_modules/@immich/native-core/dist/index.js")
+  .then(({ decodeImage }) => decodeImage("/tmp/sample.tiff", { profile: "srgb", strict: true }))
+  .then((bitmap) => {
+    const { width, height } = bitmap;
+    bitmap.close();
     if (width !== 1 || height !== 1) {
       throw new Error("unexpected dimensions: " + width + "x" + height);
     }
@@ -64,7 +66,7 @@ sharp("/tmp/sample.tiff").jpeg().toBuffer({ resolveWithObject: true })
 
 	logBytes, err := io.ReadAll(logs)
 	require.NoError(t, err)
-	require.Equal(t, 0, state.ExitCode, "Sharp should decode TIFF images:\n%s", logBytes)
+	require.Equal(t, 0, state.ExitCode, "native-core should decode TIFF images:\n%s", logBytes)
 }
 
 func Test(t *testing.T) {
