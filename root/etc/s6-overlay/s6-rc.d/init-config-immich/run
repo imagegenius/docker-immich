@@ -1,8 +1,21 @@
 #!/usr/bin/with-contenv bash
 # shellcheck shell=bash
 
+# Both workers need the same overrides. Immich v4 still accepts the old ML variables.
+envdir=/run/s6/container_environment
+if [[ "${DISABLE_MACHINE_LEARNING}" == true ]]; then
+    printf false > "${envdir}/IMMICH_CONFIG_MACHINE_LEARNING_ENABLED"
+elif [[ -d /etc/s6-overlay/s6-rc.d/svc-machine-learning ]]; then
+    if [[ -z "${IMMICH_CONFIG_MACHINE_LEARNING_URLS:-${IMMICH_MACHINE_LEARNING_URL}}" ]]; then
+        printf 'http://127.0.0.1:%s' "${MACHINE_LEARNING_PORT:-3003}" > "${envdir}/IMMICH_CONFIG_MACHINE_LEARNING_URLS"
+    fi
+elif [[ -z "${IMMICH_CONFIG_MACHINE_LEARNING_ENABLED:-${IMMICH_MACHINE_LEARNING_ENABLED}}" ]]; then
+    printf false > "${envdir}/IMMICH_CONFIG_MACHINE_LEARNING_ENABLED"
+fi
+
 # make folders
 mkdir -p \
+    /cache \
     /config/machine-learning/models \
     "${IMMICH_MEDIA_LOCATION}/library"
 
@@ -11,6 +24,7 @@ find /app/immich -path "*/node_modules" -prune -o -exec chown abc:abc {} +
 chown -R abc:abc \
     /config
 chown abc:abc \
+    /cache \
     "${IMMICH_MEDIA_LOCATION}" \
     "${IMMICH_MEDIA_LOCATION}"/*
 if [[ "${APPLY_PERMISSIONS}" == "true" ]]; then

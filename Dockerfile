@@ -271,7 +271,6 @@ COPY --from=source /tmp/immich /tmp/immich
 ENV \
   IMMICH_BUILD_DATA="/app/immich/data" \
   IMMICH_ENV="production" \
-  IMMICH_MACHINE_LEARNING_URL="http://127.0.0.1:3003" \
   IMMICH_MEDIA_LOCATION="/photos" \
   MACHINE_LEARNING_CACHE_FOLDER="/config/machine-learning/models" \
   NVIDIA_DRIVER_CAPABILITIES="compute,video,utility" \
@@ -589,7 +588,6 @@ RUN apt-get update && \
   rm -rf /var/lib/apt/lists/*
 
 ENV \
-  IMMICH_MACHINE_LEARNING_URL="http://127.0.0.1:3003" \
   MACHINE_LEARNING_CACHE_FOLDER="/config/machine-learning/models" \
   MACHINE_LEARNING_MODEL_ARENA="false" \
   MACHINE_LEARNING_MODEL_REVISION="v2" \
@@ -622,9 +620,6 @@ RUN ldconfig /usr/local/lib
 # final-noml: Ubuntu, no ML — drop s6 ML service
 # =============================================================================
 FROM runtime-base AS final-noml
-
-ENV \
-  IMMICH_MACHINE_LEARNING_ENABLED="false"
 
 RUN rm -rf \
       /etc/s6-overlay/s6-rc.d/svc-machine-learning \
