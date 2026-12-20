@@ -93,26 +93,26 @@ checksum = "sha256:fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d
 url = "https://dl.google.com/go/go1.27.5.darwin-arm64.tar.gz"
 
 [[tools.hadolint]]
-version = "2.16.1"
+version = "2.17.0"
 backend = "aqua:hadolint/hadolint"
-specifiers = ["2.16.1"]
+specifiers = ["2.17.0"]
 
 [tools.hadolint."platforms.linux-arm64"]
-checksum = "sha256:1456de767eff1cdd566a4a2f73d600f98d9f7af7e010212de98b40a02e02802e"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529324"
+checksum = "sha256:10253e832d05a2a0abeae267260d2b046517b7e6249340f55672b6eb300f6ecf"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-linux-arm64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/901831760"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.linux-x64"]
-checksum = "sha256:a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-x86_64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529322"
+checksum = "sha256:f6b18723466c74b16396a3d9a7018a7822592978a7246ddb6f4e2de1357706b3"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-linux-x86_64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/901831763"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.macos-arm64"]
-checksum = "sha256:9c04539bd0eb6306b07bb42431013ddc2099f3d3e2363449df11709008d61712"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-macos-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529327"
+checksum = "sha256:bb33421eb8104943f62039656aeb8396a2fbc129a3f83f658217c54ca10c04f2"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-macos-arm64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/901831756"
 provenance = "github-attestations"
 
 [[tools.jq]]
