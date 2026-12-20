@@ -46,13 +46,13 @@ jobs:
         if: ${{ !inputs.release }}
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          install_args: --locked jactionlint
+          install_args: --locked arbitre
 
       - name: Lint workflows
         if: ${{ !inputs.release }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: jactionlint --online --shellcheck= --format github
+        run: arbitre --online --shellcheck= --format github
 
       - name: Group Bake Targets
         uses: $/.github/actions/bake-matrix

@@ -3,7 +3,7 @@
 name: Labeler
 
 on:
-  # jactionlint ignore=dangerous-triggers
+  # arbitre ignore=dangerous-triggers
   pull_request_target:
 
 concurrency:
