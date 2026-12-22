@@ -6,7 +6,7 @@ variable "OWNER" {
 
 variable "VERSION" {
   # renovate: datasource=github-tags depName=immich-app/immich versioning=semver
-  default = "v4.0.0"
+  default = "v4.0.1"
 }
 
 # Upstream Immich pins these at VERSION; .github/scripts/upstream-inputs.sh reads them.
