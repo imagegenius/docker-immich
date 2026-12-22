@@ -108,6 +108,8 @@ github.com/hydazz/containers v0.0.0-20261212152515-5880f12d5a32 h1:V5CEOJhuc6D3B
 github.com/hydazz/containers v0.0.0-20261212152515-5880f12d5a32/go.mod h1:KFA9sWYVhJG/MXTPXEunO/RAvKywrDTtmgX2O0oWVhI=
 github.com/hydazz/containers v0.0.0-20261220035653-71f69d9d0a21 h1:0jsT2GJZc/wcHknGgQkJqwzJNWTg1/uLN2u/dRCZQrY=
 github.com/hydazz/containers v0.0.0-20261220035653-71f69d9d0a21/go.mod h1:KFA9sWYVhJG/MXTPXEunO/RAvKywrDTtmgX2O0oWVhI=
+github.com/hydazz/containers v0.0.0-20261221191103-717137d6c930 h1:a/gBXmzcDiLc0X+RxhQJ3ToWsuMMNpSnsRAL0e6L+vg=
+github.com/hydazz/containers v0.0.0-20261221191103-717137d6c930/go.mod h1:KFA9sWYVhJG/MXTPXEunO/RAvKywrDTtmgX2O0oWVhI=
 github.com/klauspost/compress v1.19.2 h1:hMRETovs/pu/dVWN7zIT1PGG8t509MwT6bO7XSi26R8=
 github.com/klauspost/compress v1.19.2/go.mod h1:cwPg85FWrGar70rWktvGQj8/hthj3wpl0PGDogxkrSQ=
 github.com/kr/pretty v0.3.1 h1:flRD4NNwYAUpkphVc1HcthR4KEIFJ65n8Mw5qdRn3LE=
