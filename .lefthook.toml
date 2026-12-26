@@ -4,5 +4,5 @@ ref = "main"
 configs = ["lefthook.common.toml"]
 
 [pre-commit.commands.hadolint]
-glob = ["**/Dockerfile"]
+glob = ["Dockerfile"]
 run = "hadolint {staged_files}"
