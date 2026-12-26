@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"context"
 	"encoding/base64"
 	"io"
@@ -13,8 +14,6 @@ import (
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/network"
 	"github.com/testcontainers/testcontainers-go/wait"
-
-	helpers "github.com/hydazz/containers/tests"
 )
 
 const postgresImage = "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0"
@@ -22,9 +21,14 @@ const postgresImage = "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors
 // tiffFixture is a 1x1 uncompressed grayscale TIFF.
 const tiffFixture = "TU0AKgAAACgAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAAAA/wAQAQAAAwAAAAEAAQAAAQEAAwAAAAEAAQAAAQIAAwAAAAIACAAIAQMAAwAAAAEAAQAAAQYAAwAAAAEAAQAAAQoAAwAAAAEAAQAAAREABAAAAAEAAAAmARIAAwAAAAEAAQAAARUAAwAAAAEAAgAAARYAAwAAAAEAAQAAARcABAAAAAEAAAACARwAAwAAAAEAAQAAASgAAwAAAAEAAgAAAVIAAwAAAAEAAgAAAVMAAwAAAAIAAQABh2kABAAAAAEAAAAIAAAAAA=="
 
+func testImage() string {
+	variant := cmp.Or(os.Getenv("VARIANT"), "main")
+	return cmp.Or(os.Getenv("TEST_IMAGE"), "immich:local-"+variant)
+}
+
 func TestNativeCoreDecodesTIFF(t *testing.T) {
 	ctx := context.Background()
-	image := helpers.GetTestImage("immich:local-main")
+	image := testImage()
 
 	fixture, err := base64.StdEncoding.DecodeString(tiffFixture)
 	require.NoError(t, err)
@@ -71,11 +75,7 @@ func TestNativeCoreDecodesTIFF(t *testing.T) {
 
 func Test(t *testing.T) {
 	ctx := context.Background()
-	variant := os.Getenv("VARIANT")
-	if variant == "" {
-		variant = "main"
-	}
-	image := helpers.GetTestImage("immich:local-" + variant)
+	image := testImage()
 	t.Logf("testing image: %s", image)
 
 	net, err := network.New(ctx)
