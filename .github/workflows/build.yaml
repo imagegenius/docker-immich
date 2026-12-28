@@ -7,15 +7,15 @@ on:
     inputs:
       variant:
         type: string
-        description: Variant name or all
+        description: Image variant or all
         required: true
       no-cache:
         type: boolean
-        description: Build without layer cache
+        description: Build without the layer cache
         default: false
       release:
         type: boolean
-        description: Release
+        description: Publish the image
         required: true
 
 permissions:
@@ -67,14 +67,14 @@ jobs:
           pattern: digests-*
           merge-multiple: true
 
-      - name: Login to GitHub Container Registry
+      - name: GHCR Login
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
 
-      - name: Create Manifest List and Push
+      - name: Publish Manifest List
         env:
           OWNER: ${{ github.repository_owner }}
           VARIANT: ${{ matrix.variant }}

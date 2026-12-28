@@ -5,7 +5,7 @@ description: Group selected Bake targets by native platform
 
 inputs:
   variant:
-    description: Variant name or all
+    description: Image variant or all
     default: all
 
 outputs:
@@ -19,7 +19,8 @@ outputs:
 runs:
   using: composite
   steps:
-    - id: matrix
+    - name: Group Bake Targets
+      id: matrix
       shell: bash
       env:
         VARIANT: ${{ inputs.variant }}

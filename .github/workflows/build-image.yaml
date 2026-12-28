@@ -7,15 +7,15 @@ on:
     inputs:
       variant:
         type: string
-        description: Variant name or all
+        description: Image variant or all
         required: true
       no-cache:
         type: boolean
-        description: Build without layer cache
+        description: Build without the layer cache
         default: false
       release:
         type: boolean
-        description: Release
+        description: Publish the image
         required: true
     outputs:
       variants:
@@ -52,7 +52,7 @@ jobs:
         if: ${{ !inputs.release }}
         run: hadolint Dockerfile
 
-      - name: Lint workflows
+      - name: Lint Workflows
         if: ${{ !inputs.release }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -138,7 +138,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Login to GitHub Container Registry
+      - name: GHCR Login
         if: ${{ inputs.release }}
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -152,7 +152,7 @@ jobs:
           pattern: "*-bake-metadata"
           path: ${{ runner.temp }}/metadata
 
-      - name: Setup Docker Buildx
+      - name: Setup Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
         with:
           buildkitd-config-inline: |
@@ -171,7 +171,7 @@ jobs:
           RELEASE: ${{ inputs.release }}
         run: bash .github/scripts/prepare-bake.sh
 
-      - name: Resolve Upstream Build Inputs
+      - name: Resolve Upstream Inputs
         run: bash .github/scripts/upstream-inputs.sh >>"$GITHUB_ENV"
 
       - name: Build Variants
@@ -213,7 +213,7 @@ jobs:
         with:
           install_args: --locked go
 
-      - name: Run Tests
+      - name: Test
         if: ${{ ! inputs.release }}
         env:
           VARIANTS: ${{ toJson(matrix.variants) }}
