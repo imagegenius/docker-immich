@@ -6,7 +6,7 @@ lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
 minimum_release_age = "12 hours"
 
 [tools]
-arbitre = "v3.1.0"
+arbitre = "v3.2.0"
 gh = "2.108.0"
 go = "1.27.5"
 hadolint = "2.17.0"
@@ -14,7 +14,7 @@ jq = "1.8.2"
 lefthook = "2.3.3"
 node = "26.15.1"
 "github:oxc-project/oxc" = { version = "0.84.0", version_prefix = "oxfmt_v", matching_regex = "^oxfmt-", rename_exe = "oxfmt" }
-regctl = "0.12.0"
+regctl = "0.12.1"
 shellcheck = "0.12.0"
 yq = "4.55.1"
 
