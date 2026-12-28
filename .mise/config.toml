@@ -46,6 +46,7 @@ arg "[variant]" default="main" {
 }
 flag "--release" help="Publish the image"
 '''
+shell = "sh -ec"
 run = 'gh workflow run release.yaml -f variant="${usage_variant?}" -f release="${usage_release:-false}"'
 
 [hooks]
